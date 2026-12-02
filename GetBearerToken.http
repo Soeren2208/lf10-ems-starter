@@ -1,0 +1,21 @@
+# Holt ein Token für den Benutzer john, ohne dass dafür ein Browser nötig ist.
+# Das App-Passwort ist im Authentik-Blueprint fest vorgegeben (authentik_blueprints/zzz_employee_setup.yaml).
+#
+# Ausführen mit der VS-Code-Erweiterung "REST Client": oben über dem Request auf "Send Request" klicken.
+# Aus der Antwort brauchst du den Wert von "access_token". Er läuft nach 50 Minuten ab.
+#
+# Nur zum Ausprobieren und für Tests mit Postman o. Ä.: Deine Anwendung holt sich das Token später selbst,
+# indem sich der Benutzer bei Authentik anmeldet (siehe docs/oauth2-ablauf.svg).
+
+@app_password=teachme123
+
+###
+POST http://localhost:9000/application/o/token/
+Content-Type: application/x-www-form-urlencoded
+
+grant_type = password &
+username = john &
+password = {{app_password}} &
+client_id = employee_api_client
+
+###

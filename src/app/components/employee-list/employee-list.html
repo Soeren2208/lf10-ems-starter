@@ -1,0 +1,26 @@
+@if (employeeService.error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+} @else if (employeeService.employees().length === 0) {
+  <p>Keine Mitarbeiter vorhanden.</p>
+} @else {
+  <table>
+    <thead>
+      <tr>
+        <th>Nachname</th>
+        <th>Vorname</th>
+        <th>Ort</th>
+        <th>Telefon</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (employee of employeeService.employees(); track employee.id) {
+        <tr>
+          <td>{{ employee.lastName }}</td>
+          <td>{{ employee.firstName }}</td>
+          <td>{{ employee.postcode }} {{ employee.city }}</td>
+          <td>{{ employee.phone }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}

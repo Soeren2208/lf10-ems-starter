@@ -1,0 +1,97 @@
+<svg viewBox="0 0 900 1086" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t d">
+  <title id="t">Anmeldeablauf mit OAuth2 (Authorization Code mit PKCE)</title>
+  <desc id="d">Ablauf zwischen Angular-App, Authentik und Employee-Service in elf Schritten. Gelb: das baust du selbst. Blau: das übernimmt eine OAuth2-Bibliothek. Grün: das erledigen Authentik und der Employee-Service.</desc>
+  <defs>
+    <marker id="arrow-du" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker>
+    <marker id="arrow-lib" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1d4ed8"/></marker>
+    <marker id="arrow-srv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#15803d"/></marker>
+  </defs>
+  <rect width="900" height="1086" fill="#ffffff"/>
+  <g>
+  <rect x="45" y="20" width="240" height="64" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="165" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Angular-App im Browser</text>
+  <text x="165" y="68" text-anchor="middle" font-size="13" fill="#475569">localhost:4200</text>
+  <line x1="165" y1="84" x2="165" y2="988" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,6"/>
+</g>
+  <g>
+  <rect x="340" y="20" width="240" height="64" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="460" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Authentik</text>
+  <text x="460" y="68" text-anchor="middle" font-size="13" fill="#475569">Anmeldeserver, localhost:9000</text>
+  <line x1="460" y1="84" x2="460" y2="988" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,6"/>
+</g>
+  <g>
+  <rect x="635" y="20" width="240" height="64" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+  <text x="755" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Employee-Service</text>
+  <text x="755" y="68" text-anchor="middle" font-size="13" fill="#475569">localhost:8089</text>
+  <line x1="755" y1="84" x2="755" y2="988" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4,6"/>
+</g>
+  <g>
+  <rect x="20" y="124" width="290" height="54" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="165" y="144" text-anchor="middle" font-size="13" font-weight="400" fill="#78350f">1. Kein Token vorhanden:</text>
+  <text x="165" y="161" text-anchor="middle" font-size="13" font-weight="400" fill="#78350f">Anmeldung starten (Knopf, Routen-Schutz)</text>
+</g>
+  <g>
+  <text x="312.5" y="189" text-anchor="middle" font-size="13" font-weight="400" fill="#111">2. Browser zu Authentik weiterleiten</text>
+  <text x="312.5" y="206" text-anchor="middle" font-size="13" font-weight="400" fill="#111">client_id, redirect_uri, scope, code_challenge</text>
+  <line x1="169" y1="214" x2="456" y2="214" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-lib)"/>
+</g>
+  <g>
+  <rect x="335" y="285" width="250" height="54" rx="8" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="460" y="305" text-anchor="middle" font-size="13" font-weight="400" fill="#14532d">3. Benutzer meldet sich an</text>
+  <text x="460" y="322" text-anchor="middle" font-size="13" font-weight="400" fill="#14532d">und stimmt dem Zugriff zu</text>
+</g>
+  <g>
+  <text x="312.5" y="350" text-anchor="middle" font-size="13" font-weight="400" fill="#111">4. Weiterleitung zurück zur App:</text>
+  <text x="312.5" y="367" text-anchor="middle" font-size="13" font-weight="400" fill="#111">http://localhost:4200/callback?code=...</text>
+  <line x1="456" y1="375" x2="169" y2="375" stroke="#15803d" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrow-srv)"/>
+</g>
+  <g>
+  <text x="312.5" y="427" text-anchor="middle" font-size="13" font-weight="400" fill="#111">5. code + code_verifier gegen Token tauschen</text>
+  <text x="312.5" y="444" text-anchor="middle" font-size="13" font-weight="400" fill="#111">(Token-Endpunkt von Authentik)</text>
+  <line x1="169" y1="452" x2="456" y2="452" stroke="#1d4ed8" stroke-width="2.5" marker-end="url(#arrow-lib)"/>
+</g>
+  <g>
+  <text x="312.5" y="521" text-anchor="middle" font-size="13" font-weight="400" fill="#111">6. access_token (und refresh_token)</text>
+  <line x1="456" y1="529" x2="169" y2="529" stroke="#15803d" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrow-srv)"/>
+</g>
+  <g>
+  <rect x="40" y="583" width="250" height="54" rx="8" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="165" y="603" text-anchor="middle" font-size="13" font-weight="400" fill="#1e3a8a">7. Token wird gespeichert und</text>
+  <text x="165" y="620" text-anchor="middle" font-size="13" font-weight="400" fill="#1e3a8a">lässt sich von der App abfragen</text>
+</g>
+  <g>
+  <text x="460" y="648" text-anchor="middle" font-size="13" font-weight="400" fill="#111">8. Anfrage an den Employee-Service mit dem Token</text>
+  <text x="460" y="665" text-anchor="middle" font-size="13" font-weight="400" fill="#111">im Header  Authorization: Bearer &lt;Token&gt;</text>
+  <line x1="169" y1="673" x2="751" y2="673" stroke="#b45309" stroke-width="2.5" marker-end="url(#arrow-du)"/>
+</g>
+  <g>
+  <text x="607.5" y="725" text-anchor="middle" font-size="13" font-weight="400" fill="#111">9. Employee-Service prüft die Signatur</text>
+  <text x="607.5" y="742" text-anchor="middle" font-size="13" font-weight="400" fill="#111">des Tokens (Schlüssel von Authentik)</text>
+  <line x1="751" y1="750" x2="464" y2="750" stroke="#15803d" stroke-width="2.5" marker-end="url(#arrow-srv)"/>
+</g>
+  <g>
+  <text x="460" y="802" text-anchor="middle" font-size="13" font-weight="400" fill="#111">10. 200 mit den Daten  -  oder 401, wenn das Token</text>
+  <text x="460" y="819" text-anchor="middle" font-size="13" font-weight="400" fill="#111">fehlt, ungültig oder abgelaufen ist</text>
+  <line x1="751" y1="827" x2="169" y2="827" stroke="#15803d" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrow-srv)"/>
+</g>
+  <g>
+  <rect x="20" y="898" width="290" height="54" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="165" y="918" text-anchor="middle" font-size="13" font-weight="400" fill="#78350f">11. Bei 401 oder abgelaufenem Token:</text>
+  <text x="165" y="935" text-anchor="middle" font-size="13" font-weight="400" fill="#78350f">Token erneuern oder neu anmelden</text>
+</g>
+  <g>
+  <rect x="40" y="1016" width="22" height="22" rx="5" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+  <text x="72" y="1032" font-size="14" font-weight="700" fill="#0f172a">Das baust du</text>
+  <text x="72" y="1052" font-size="12.5" fill="#475569">in deiner Anwendung</text>
+</g>
+  <g>
+  <rect x="320" y="1016" width="22" height="22" rx="5" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="352" y="1032" font-size="14" font-weight="700" fill="#0f172a">Das übernimmt die Bibliothek</text>
+  <text x="352" y="1052" font-size="12.5" fill="#475569">du konfigurierst sie nur</text>
+</g>
+  <g>
+  <rect x="640" y="1016" width="22" height="22" rx="5" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+  <text x="672" y="1032" font-size="14" font-weight="700" fill="#0f172a">Das erledigen die Server</text>
+  <text x="672" y="1052" font-size="12.5" fill="#475569">Authentik, Employee-Service</text>
+</g>
+</svg>
