@@ -14,6 +14,8 @@ Das Beispiel soll nur zeigen, wie die Teile zusammenspielen, und prüfen, dass b
 - Node.js `^22.22.3`, `^24.15.0` oder `>=26`
 - VS Code mit der Erweiterung „REST Client“ (für [GetBearerToken.http](GetBearerToken.http))
 
+Die Versionen aller Pakete stehen in `package.json` fest (ohne `^`), damit bei allen dasselbe installiert wird.
+
 ## Starten
 
 1. Falls noch die Umgebung aus dem Lernfeld 8 läuft, diese zuerst beenden (`docker compose down` in deren Ordner). Beide benutzen dieselben Container-Namen und Ports.
