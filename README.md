@@ -44,8 +44,11 @@ Beenden: `docker compose down`. Mit `docker compose down -v` werden zusätzlich 
 |---|---|---|
 | Angular-Anwendung | `http://localhost:4200` | Der Port ist fest, siehe unten |
 | Employee-Service | `http://localhost:8089` | Verlangt bei jeder Anfrage ein Token |
+| Swagger-Dokumentation des Employee-Service | `http://localhost:8089/swagger` | Zeigt alle Endpunkte und lässt sie ausprobieren |
 | Authentik | `http://localhost:9000` | Anmeldeserver. Verwaltung mit `a@b.com` / `secret` |
 | Datenbank des Employee-Service | `localhost:5432` | Benutzer `employee`, Passwort `secret`, Datenbank `employee_db` |
+
+In der Swagger-Oberfläche trägst du über **Authorize** ein Token ein (den Wert von `access_token`, siehe unten), erst dann antwortet der Employee-Service auf „Try it out“.
 
 Beim ersten Start richtet Authentik sich selbst ein (`authentik_blueprints/zzz_employee_setup.yaml`): ein Benutzer, ein Provider für eure Anwendung und eine Anwendung dazu.
 
